@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Toko ATK</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2a70'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%236ea2ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+
+  <div class="layout">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 12h16M4 17h10"></path>
+          </svg>
+        </div>
+        <span>Toko ATK</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="barang.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+            <path d="M3 8v8l9 5 9-5V8"></path>
+            <path d="M12 13v8"></path>
+          </svg>
+          Data barang
+        </a>
+        <a href="transaksi.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.4"></circle>
+            <circle cx="18" cy="20" r="1.4"></circle>
+            <path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"></path>
+          </svg>
+          Transaksi penjualan
+        </a>
+        <a href="laporan.html" class="nav-item" data-owner-only>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
+          </svg>
+          Laporan penjualan
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.6"></circle>
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+          <span id="sidebarUser">Masuk sebagai Admin / karyawan</span>
+        </div>
+        <a href="#" class="nav-item" id="btnKeluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path>
+            <path d="M9 16l-4-4 4-4M5 12h10"></path>
+          </svg>
+          Keluar
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== Konten utama ===== -->
+    <main class="main">
+
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="sub">Ringkasan kondisi toko hari ini</p>
+        </div>
+        <div class="profile-pill">
+          <span class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.6"></circle>
+              <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+            </svg>
+          </span>
+          <b id="profileName">Admin / karyawan</b>
+        </div>
+      </div>
+
+      <!-- Kartu statistik -->
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">Jenis barang</div>
+          <div class="stat-value" id="statJenis">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total stok barang</div>
+          <div class="stat-value" id="statStok">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Transaksi hari ini</div>
+          <div class="stat-value" id="statTransaksi">0</div>
+        </div>
+        <div class="stat dark">
+          <div class="stat-label">Total penjualan hari ini</div>
+          <div class="stat-value" id="statPenjualan">Rp 0</div>
+        </div>
+      </section>
+
+      <!-- Barang stok menipis -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Barang stok menipis</h2>
+          <p>Barang dengan stok kurang dari atau sama dengan stok minimum.</p>
+        </div>
+        <div class="card-body flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Kode barang</th>
+                  <th>Nama barang</th>
+                  <th>Kategori</th>
+                  <th class="num">Stok</th>
+                  <th class="num">Stok minimum</th>
+                </tr>
+              </thead>
+              <tbody id="tabelStokMenipis"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
